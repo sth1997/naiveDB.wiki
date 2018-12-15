@@ -16,3 +16,7 @@
 
 他的SemCheck(relName)对应我们的CheckRel，他的SemCheck(relAttr)对应我们的CheckAttr，他的SemCheck(cond)对应我们的CheckCond，只不过需要注意，他的是如果没有找到，就返回一个warning，而我们的，无论是否找到，都返回OK_RC，但如果没找到的话，found返回是false，也就是我们用found来表示是否找到。对于CheckCond，如果找到了符号两边的attr，但是type不一致的话，也会使found=false，同时，返回一个warning。
 他的SemCheck(aggRelAttr)我们没有，因为我们没有那些算术运算。
+
+与上面的类似，他的IsAttrIndexed在我们这里也使用found这个参数。
+
+他的LoadRecord是写在SM里，但我觉得这并不是SM这个模块应该做的，所以我没有写，这个由你来负责。
