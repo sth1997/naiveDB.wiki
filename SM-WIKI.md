@@ -13,3 +13,6 @@
 他的GetRelFromCat对应我们的FindRel，他的GetAttrFromCat对应我们的FindAttr，注意，参数有改变，我们的参数多一个found。在他们的那里，如果没有找到，是要返回一个非零值的，我们函数中，无论有没有找到，都会返回OK_RC（如果没有出其他错误），找没找到这个结果，记录在found里。
 
 他的GetFromTable对应我们的FindAllAttrs，由于他的在函数中new，并要求在函数外delete（因为在调用函数时并不知道要new多长），这非常不合理，所以我们改用vector，你就不用管delete的事情了。
+
+他的SemCheck(relName)对应我们的CheckRel，他的SemCheck(relAttr)对应我们的CheckAttr，他的SemCheck(cond)对应我们的CheckCond，只不过需要注意，他的是如果没有找到，就返回一个warning，而我们的，无论是否找到，都返回OK_RC，但如果没找到的话，found返回是false，也就是我们用found来表示是否找到。对于CheckCond，如果找到了符号两边的attr，但是type不一致的话，也会使found=false，同时，返回一个warning。
+他的SemCheck(aggRelAttr)我们没有，因为我们没有那些算术运算。
