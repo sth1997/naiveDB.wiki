@@ -1,0 +1,11 @@
+在AttrType中加入了NULLTYPE，估计要大改（比如所有case）
+在Condition中加入IS NULL 与 IS NOT NULL。
+
+
+use切换DB
+primary key初始时就建立索引，且索引不能被删除。
+非终结符value中加入了NULL，所以用到value的可能都需要改
+现在的insert是一次插入一条记录（因为redbase的sql只支持一次一条记录），但是我们的SQL支持一次插入多条记录。现在的实现方式是循环调用insert（多次，一次插入一条记录，在interp.c里搜索N_INSERT可以搜索到对函数Insert的调用），之后可以修改insert接口，实现一次插入多条记录。
+我们的SQL中，opt_where_clause不能为空。
+很奇怪的一点：比如createtable，在interp.c里，穿给sm的数组是在interp.c的栈空间上的（不是new出来的），而在sm里，竟然去把这个数组给delete了？？？
+在nodes.c一开始开辟了静态内存nodepool，只有100个node，估计不够用。
