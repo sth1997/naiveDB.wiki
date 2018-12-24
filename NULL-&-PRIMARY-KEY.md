@@ -2,6 +2,10 @@
 
 在Condition中加入IS NULL 与 IS NOT NULL。
 
+在增删查改的时候，首先判断一个属性可不可以是null，如果不能是null却尝试插入（删除等）null，就报错。如果属性不能是null，那么插入记录后，也要把null的bit vector的对应bit设置为0。对于可以是null的属性，在插入的时候也要设置对应位置的bit。（即，无论该属性是否可以是null，都要初始化bit vector中对应位置，若属性不能是null，则直接初始化该bit为0，否则根据是否是null来初始化）
+
+如果一个属性为null，则不把它插入到索引中。
+
 
 use切换DB
 
